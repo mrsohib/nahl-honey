@@ -236,8 +236,16 @@ footer p{font-size:13px;margin-top:1rem}
 .wa-float:hover{transform:scale(1.04)}
 @media (max-width:760px){.story{grid-template-columns:1fr}.story-art{min-height:180px;font-size:4.5rem}}
 .unit{align-self:flex-start;background:var(--soft);color:var(--accent-text);border:.5px solid var(--border);border-radius:100px;padding:.2rem .9rem;font-size:13px;font-weight:700}
+
+.promo{display:flex;flex-wrap:wrap;gap:.35rem 1rem;align-items:center;justify-content:center;padding:.6rem max(16px,env(safe-area-inset-left,0px));background:var(--band);color:var(--on-band);font-size:14px;font-weight:700;text-align:center}
+.promo[hidden]{display:none}
+.cd{display:inline-flex;gap:.35rem}
+.cd span{background:rgba(255,255,255,.14);color:var(--gold-light);border-radius:8px;padding:.05rem .55rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sumrow{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
+.sumrow[hidden]{display:none}
 </style>
 
+<div class="promo" id="promo" role="status"><span>🚚 شحن رمزي بـ<span id="promoFee"></span> لفترة محدودة، ينتهي بعد:</span><span class="cd" id="cd"></span></div>
 <nav class="top">
   <div class="in">
     <a class="logo" href="#top" aria-label="نحل">
@@ -272,7 +280,7 @@ footer p{font-size:13px;margin-top:1rem}
 
 <div class="stats">
   <div class="stat"><div class="stat-num">٩</div><div class="stat-label">منتجات من النحل والطبيعة</div></div>
-  <div class="stat"><div class="stat-num">١ كجم</div><div class="stat-label">الأسعار كلها للكيلو</div></div>
+  <div class="stat"><div class="stat-num">نص كيلو</div><div class="stat-label">متاح لأصناف الكيلو</div></div>
   <div class="stat"><div class="stat-num">100%</div><div class="stat-label">طبيعي خالص</div></div>
   <div class="stat"><div class="stat-num">واتساب</div><div class="stat-label">طلب سهل وسريع</div></div>
 </div>
@@ -281,7 +289,7 @@ footer p{font-size:13px;margin-top:1rem}
   <div class="wrap center">
     <p class="section-label">منتجاتنا المميزة</p>
     <h2 class="section-title">كل نوع بطعمه الأصيل</h2>
-    <p class="section-sub">الأسعار للكيلو. غيّر الكمية وشوف الإجمالي في نفس اللحظة، وبعدين ضيف للسلة.</p>
+    <p class="section-sub">اختار كيلو أو نص كيلو (للأصناف اللي بتتباع بالكيلو)، وشوف الإجمالي في نفس اللحظة، وبعدين ضيف للسلة.</p>
     <div class="chips" id="chips" role="group" aria-label="تصفية المنتجات"></div>
     <div class="products-grid" id="grid"></div>
   </div>
@@ -314,7 +322,7 @@ footer p{font-size:13px;margin-top:1rem}
     <div class="why-grid">
       <div class="why-card"><div class="why-icon">🍯</div><div class="why-title">عسل طبيعي</div><div class="why-desc">من غير سكر مضاف ولا خلط. اللي بتشتريه هو العسل نفسه.</div></div>
       <div class="why-card"><div class="why-icon">💰</div><div class="why-title">أسعار تنافسية</div><div class="why-desc">بنقلل الوسايط، فالسعر بيوصلك أقل بنفس الجودة.</div></div>
-      <div class="why-card"><div class="why-icon">📦</div><div class="why-title">سعر الكيلو واضح</div><div class="why-desc">كل الأسعار للكيلو من غير مفاجآت، وغذاء الملكات بالعبوة.</div></div>
+      <div class="why-card"><div class="why-icon">📦</div><div class="why-title">كيلو أو نص كيلو</div><div class="why-desc">اختار الكمية اللي تناسبك، وغذاء الملكات بالعبوة.</div></div>
       <div class="why-card"><div class="why-icon">💬</div><div class="why-title">طلب من الموبايل</div><div class="why-desc">تجهز سلتك وتبعتها لنا واتساب، وبنرد عليك نأكد التفاصيل.</div></div>
     </div>
   </div>
@@ -358,7 +366,7 @@ footer p{font-size:13px;margin-top:1rem}
     <div class="process-steps">
       <div class="step"><div class="step-num">١</div><div class="step-title">اختار</div><div class="step-desc">النوع والكمية من المتجر</div></div>
       <div class="step"><div class="step-num">٢</div><div class="step-title">ابعت الطلب</div><div class="step-desc">السلة بتجهز رسالة واتساب جاهزة</div></div>
-      <div class="step"><div class="step-num">٣</div><div class="step-title">نأكد معاك</div><div class="step-desc">العنوان وسعر الشحن وطريقة الدفع</div></div>
+      <div class="step"><div class="step-num">٣</div><div class="step-title">نأكد معاك</div><div class="step-desc">العنوان وطريقة الدفع</div></div>
       <div class="step"><div class="step-num">٤</div><div class="step-title">يوصلك</div><div class="step-desc">لباب بيتك</div></div>
     </div>
   </div>
@@ -373,7 +381,7 @@ footer p{font-size:13px;margin-top:1rem}
       <div class="pricing-card">
         <div class="pricing-tier">أفراد</div>
         <div class="pricing-amount">سعر التجزئة</div>
-        <div class="pricing-unit">بالكيلو</div>
+        <div class="pricing-unit">نص كيلو أو كيلو</div>
         <ul class="pricing-features"><li>سعر ثابت وواضح</li><li>اختار الكمية اللي تناسبك</li><li>طلب سهل على واتساب</li></ul>
         <a class="product-btn" href="#shop">ابدأ الطلب</a>
       </div>
@@ -404,7 +412,7 @@ footer p{font-size:13px;margin-top:1rem}
       <details><summary>العسل بقى متحجر، ده معناه إنه مغشوش؟</summary><p>لأ. التبلور (التسكر) حاجة طبيعية بتحصل في العسل مع الوقت. تقدر ترجّعه سائل بتسخينه في حمام مائي هادي من غير ما يغلي.</p></details>
       <details><summary>أخزنه إزاي؟</summary><p>في برطمان محكم بعيد عن الشمس والرطوبة، في درجة حرارة الغرفة. مش محتاج تلاجة.</p></details>
       <details><summary>ينفع للأطفال؟</summary><p>ينفع للأطفال الكبار. العسل مش مناسب للرضّع تحت سنة، واسأل دكتور الأطفال لو عندك شك.</p></details>
-      <details><summary>الدفع والتوصيل بيتم إزاي؟</summary><p>بعد ما تبعت الطلب على واتساب بنأكد معاك العنوان وسعر الشحن وطريقة الدفع حسب محافظتك.</p></details>
+      <details><summary>الدفع والتوصيل بيتم إزاي؟</summary><p>بعد ما تبعت الطلب على واتساب بنأكد معاك العنوان وطريقة الدفع، والشحن رمزي خلال العرض الحالي.</p></details>
     </div>
   </div>
 </section>
@@ -452,9 +460,11 @@ footer p{font-size:13px;margin-top:1rem}
     </div>
   </div>
   <div class="df">
+    <div class="sumrow"><span>المجموع</span><span id="sub">٠ ج.م</span></div>
+    <div class="sumrow" id="shipRow" hidden><span>الشحن (عرض لفترة محدودة)</span><span id="ship">٠ ج.م</span></div>
     <div class="tot"><span>الإجمالي</span><span id="total">٠ ج.م</span></div>
     <a class="whatsapp-btn" id="send" href="#" target="_blank" rel="noopener" aria-disabled="true">ابعت الطلب على واتساب</a>
-    <small>الشحن بيتحدد معاك على واتساب حسب محافظتك.</small>
+    <small id="shipNote"></small>
   </div>
 </aside>
 <div class="toast" id="toast" role="status" aria-live="polite"><span></span></div>
@@ -463,6 +473,9 @@ footer p{font-size:13px;margin-top:1rem}
 /* ---- editable settings ---- */
 var PHONE_INTL = '201050782272';      /* واتساب بالصيغة الدولية بدون + */
 var PHONE_SHOW = '010 5078 2272';     /* الرقم زي ما بيظهر في الموقع */
+var SHIPPING_FEE = 20;                            /* الشحن الرمزي بالجنيه */
+var PROMO_END = new Date('2026-12-15T23:59:59+02:00').getTime();  /* نهاية عرض الشحن (توقيت القاهرة) */
+var HALF_ADD = 10;                                /* نص الكيلو = سعر الكيلو / ٢ + ١٠ جنيه */
 var PRODUCTS = [
   {id:'barseem', name:'عسل برسيم', kind:'flower', badge:'الأكثر طلباً', emoji:'🌿', color:'#EDBB3F', perKg:160, tags:['daily','mild'], desc:'فاتح وطعمه هادي. مناسب للفطار والاستخدام اليومي.'},
   {id:'mawalih', name:'عسل موالح', kind:'flower', badge:'', emoji:'🍊', color:'#E5A02A', perKg:200, tags:['tea','mild','daily'], desc:'ريحة زهر الموالح ونكهة خفيفة. ممتاز مع الشاي والمشروبات.'},
@@ -474,7 +487,7 @@ var PRODUCTS = [
   {id:'pollen', name:'حبوب لقاح', kind:'other', badge:'', emoji:'🌼', color:'#E9B93A', perKg:1000, tags:[], nopick:true, desc:'حبوب لقاح النحل. بتتباع بالوزن.'},
   {id:'palm', name:'طلع نخل', kind:'other', badge:'', emoji:'🌴', color:'#B88A3E', perKg:1000, tags:[], nopick:true, desc:'طلع النخل. بيتباع بالوزن.'}
 ];
-var SIZES = [{g:1000,label:'١ كجم',f:1}];
+var SIZES = [{g:500,label:'٥٠٠ جم'},{g:1000,label:'١ كجم'}];
 var USES = [{k:'daily',t:'استخدام يومي'},{k:'tea',t:'شاي ومشروبات'},{k:'dessert',t:'حلويات وأكل'},{k:'gift',t:'هدية'}];
 var TASTES = [{k:'mild',t:'خفيف'},{k:'strong',t:'قوي ومركّز'}];
 var FILTERS = [{k:'all',t:'الكل'},{k:'flower',t:'عسل أزهار'},{k:'rare',t:'أنواع مميزة'},{k:'comb',t:'عسل بالشمع'},{k:'other',t:'منتجات النحل والطبيعة'}];
@@ -487,7 +500,7 @@ var PACK = {g:5,label:'عبوة ٥ جم'};
 var ALL_SIZES = SIZES.concat([PACK]);
 var sizeOf = function(g){return ALL_SIZES.filter(function(s){return s.g===g})[0]};
 var sizesFor = function(p){return p.pack?[PACK]:SIZES};
-var priceOf = function(p,g){return p.pack?p.price:Math.round(p.perKg*g/1000)};
+var priceOf = function(p,g){return p.pack?p.price:(g===1000?p.perKg:Math.round(p.perKg/2)+HALF_ADD)};
 var byId = function(id){return PRODUCTS.filter(function(p){return p.id===id})[0]};
 
 var sel = {}; PRODUCTS.forEach(function(p){sel[p.id]={g:p.pack?5:1000,q:1}});
@@ -507,7 +520,7 @@ function cardHTML(p){
   return '<article class="product-card" id="c-'+p.id+'" data-id="'+p.id+'">'
    +'<div class="product-img" style="background:color-mix(in srgb,'+p.color+' 24%,var(--card))"><span aria-hidden="true">'+p.emoji+'</span>'+(p.badge?'<span class="product-tag">'+p.badge+'</span>':'')+'</div>'
    +'<div class="product-body"><div class="product-name">'+p.name+'</div><div class="product-desc">'+p.desc+'</div>'
-   +'<div class="unit">'+fmt(priceOf(p,s.g))+(p.pack?' للعبوة (٥ جم)':' للكيلو')+'</div>'
+   +'<div class="seg" style="grid-template-columns:repeat('+sizesFor(p).length+',1fr)" role="radiogroup" aria-label="الكمية">'+sizesFor(p).map(function(z){return '<button type="button" role="radio" data-g="'+z.g+'" aria-checked="'+(s.g===z.g)+'">'+z.label+'</button>'}).join('')+'</div>'
    +'<div class="prow"><span class="product-price">'+fmt(priceOf(p,s.g)*s.q)+'</span>'
    +'<div class="qty"><button type="button" data-act="minus" aria-label="تقليل">&minus;</button><span>'+s.q.toLocaleString('ar-EG')+'</span><button type="button" data-act="plus" aria-label="زيادة">+</button></div></div>'
    +'<button type="button" class="product-btn" data-act="add">أضف للسلة</button></div></article>';
@@ -538,7 +551,10 @@ function addToCart(id,g,q){
   if(hit) hit.q=Math.min(hit.q+q,50); else cart.push({id:id,g:g,q:q});
   renderCart(); toast('اتضاف للسلة: '+byId(id).name);
 }
-function total(){return cart.reduce(function(t,i){return t+priceOf(byId(i.id),i.g)*i.q},0)}
+function promoOn(){return Date.now()<PROMO_END}
+function subtotal(){return cart.reduce(function(t,i){return t+priceOf(byId(i.id),i.g)*i.q},0)}
+function shipping(){return cart.length&&promoOn()?SHIPPING_FEE:0}
+function total(){return subtotal()+shipping()}
 function renderCart(){
   var n=cart.reduce(function(t,i){return t+i.q},0);
   $('#cartN').textContent=n.toLocaleString('ar-EG');
@@ -549,7 +565,11 @@ function renderCart(){
      +'<small>'+fmt(priceOf(p,i.g)*i.q)+'</small><button type="button" class="rm" data-rm="'+ix+'">حذف</button></div>';
   }).join('') : '<p class="empty">السلة فاضية. اختار منتج وضيفه.</p>';
   $('#fields').hidden = !cart.length;
+  $('#sub').textContent=fmt(subtotal());
+  $('#shipRow').hidden=!shipping();
+  $('#ship').textContent=fmt(shipping());
   $('#total').textContent=fmt(total());
+  $('#shipNote').textContent=promoOn()?'شحن رمزي لفترة محدودة.':'تكلفة الشحن بتتحدد معاك على واتساب حسب محافظتك.';
   updateSend();
 }
 $('#items').addEventListener('click',function(e){
@@ -566,7 +586,7 @@ function updateSend(){
   var a=$('#send');
   if(!cart.length){a.setAttribute('aria-disabled','true'); a.href='#'; return;}
   var lines=cart.map(function(i){var p=byId(i.id);return '- '+p.name+' '+sizeOf(i.g).label+' × '+i.q+' = '+fmt(priceOf(p,i.g)*i.q)});
-  var msg='السلام عليكم، عايز أطلب من نحل:\n'+lines.join('\n')+'\nالإجمالي: '+fmt(total());
+  var msg='السلام عليكم، عايز أطلب من نحل:\n'+lines.join('\n')+(promoOn()?'\nالمجموع: '+fmt(subtotal())+'\nالشحن (رمزي): '+fmt(SHIPPING_FEE)+'\nالإجمالي: '+fmt(total()):'\nالمجموع (بدون الشحن): '+fmt(subtotal())+'\nالشحن: يتحدد معاك');
   var nm=$('#cname').value.trim(), ad=$('#caddr').value.trim(), nt=$('#cnote').value.trim();
   if(nm) msg+='\nالاسم: '+nm;
   if(ad) msg+='\nالعنوان: '+ad;
@@ -645,6 +665,17 @@ $('#bundleGrid').addEventListener('click',function(e){
 $('#waFloat').href=waLink('السلام عليكم، عايز أسأل عن عسل نحل.');
 
 renderBundles(); renderChips(); renderGrid(); renderCart();
+
+var promoTimer;
+function tick(){
+  var left=PROMO_END-Date.now(), bar=$('#promo');
+  if(left<=0){bar.hidden=true; clearInterval(promoTimer); renderCart(); return}
+  var f=function(n){return n.toLocaleString('ar-EG',{minimumIntegerDigits:2,useGrouping:false})};
+  var d=Math.floor(left/864e5), h=Math.floor(left%864e5/36e5), m=Math.floor(left%36e5/6e4), sc=Math.floor(left%6e4/1e3);
+  $('#cd').innerHTML='<span>'+f(d)+' يوم</span><span>'+f(h)+' ساعة</span><span>'+f(m)+' دقيقة</span><span>'+f(sc)+' ثانية</span>';
+}
+$('#promoFee').textContent=fmt(SHIPPING_FEE);
+tick(); promoTimer=setInterval(tick,1000);
 </script>
 
 </body>
